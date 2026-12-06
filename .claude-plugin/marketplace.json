@@ -1,0 +1,5 @@
+{
+  "name": "claude-ez-compact",
+  "owner": { "name": "DevelopEd" },
+  "plugins": [{ "name": "ez-compact", "source": "./" }]
+}

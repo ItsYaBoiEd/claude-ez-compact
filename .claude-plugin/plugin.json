@@ -1,0 +1,7 @@
+{
+  "name": "ez-compact",
+  "version": "0.1.0",
+  "description": "Warns Claude three times before auto-compaction, has it save its notes (done / next), and makes it read them first after the summary.",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
