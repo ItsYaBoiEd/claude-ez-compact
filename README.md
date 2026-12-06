@@ -26,6 +26,33 @@ Answer `y` to add the marketplace, then pick a scope (your user, or just this pr
 
 Needs a recent Claude Code with plugin hooks modules (built and tested on 2.1.337).
 
+## A real run, before and after
+
+A test session with a 100k compaction window had to read 16 files one at a time and report the secret code in each. It auto-compacted twice. Here is the first compaction, from the session's own log (folder paths shortened).
+
+**Before the summary.** After the third warning, Claude saved its notes:
+
+```
+## Done
+Read so far (codes): 1=8731, 2=5332, 3=3078, 4=9056, 5=2438, 6=4088
+
+## Next
+Read chapter07.txt through chapter16.txt, one Read call per step. After chapter 16,
+reply with the sixteen codes in order only.
+```
+
+It then read `chapter07.txt` (code 6011). Auto-compaction ran: 67,290 tokens became an 11,392-token summary.
+
+**After the summary.** Claude's first move was to bring its notes up to date with the summary, not to start chapter 7 again:
+
+```
+Read so far (codes): 1=8731, 2=5332, 3=3078, 4=9056, 5=2438, 6=4088, 7=6011
+## Next
+Read chapter08.txt through chapter16.txt ...
+```
+
+Then it read `chapter08.txt`, the right next step. Over both compactions it read every file exactly once, and its final answer had all 16 codes right.
+
 ## How it works
 
 - It reads the session's compaction point from Claude Code itself, so it follows the 400k default, `/autocompact 1m` or any other window. One exception: the `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` variable can make Claude Code compact earlier than the point it reports, so warnings can come late or not at all with it set.
